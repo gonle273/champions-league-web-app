@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{# Import the macro, ensure the path is correct #}
+{% from 'includes/_formhelpers.html' import render_field %}
+
+{% block title %}Đăng ký{% endblock %}
+
+{% block content %}
+<div class="auth-form-container"> {# New container for centering and styling #}
+    <h1>Đăng ký tài khoản</h1> {# Clear heading #}
+
+    <form method="POST" action="">
+        {{ form.hidden_tag() }} {# CSRF token #}
+
+        {# Username Field #}
+        <div class="form-group">
+            {{ render_field(form.username(class="form-control", placeholder="Chọn tên đăng nhập (4-25 ký tự)")) }}
+        </div>
+
+        {# Email Field #}
+         <div class="form-group">
+            {{ render_field(form.email(class="form-control", placeholder="Nhập địa chỉ email")) }}
+        </div>
+
+        {# Password Field #}
+        <div class="form-group">
+            {{ render_field(form.password(class="form-control", placeholder="Chọn mật khẩu (ít nhất 6 ký tự)")) }}
+        </div>
+
+        {# Confirm Password Field #}
+        <div class="form-group">
+            {{ render_field(form.confirm_password(class="form-control", placeholder="Xác nhận lại mật khẩu")) }}
+        </div>
+
+        {# Submit Button #}
+         <div class="d-grid">
+            {{ form.submit(class="btn btn-success btn-lg") }} {# Use success color and large size #}
+        </div>
+    </form>
+
+    <div class="auth-footer-link"> {# Link at the bottom #}
+        Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập</a>
+    </div>
+</div>
+{% endblock %}

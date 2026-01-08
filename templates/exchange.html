@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Đổi điểm thưởng{% endblock %}
+
+{% block content %}
+<div class="exchange-container"> {# Main container for the exchange page #}
+    <h2 class="section-title">Đổi điểm thưởng</h2> {# Use consistent heading class #}
+    <p class="user-points-display">Điểm hiện tại của bạn: <strong>{{ user_points }}</strong></p>
+
+    {# Flash messages are handled in base.html #}
+
+    <hr class="divider">
+
+    <h3>Danh sách phần thưởng</h3>
+    {% if rewards %}
+        <div class="rewards-grid"> {# Grid container for reward cards #}
+            {% for reward in rewards %}
+            <div class="reward-card"> {# Individual card for each reward #}
+
+                {# --- Image Section --- #}
+                <div class="reward-image-container">
+                    <img src="{{ url_for('static', filename=reward.ImagePath) }}"
+                         alt="{{ reward.Name }}"
+                         class="reward-image">
+                </div>
+
+                {# --- Info Section --- #}
+                <div class="reward-info">
+                    <h4 class="reward-name">{{ reward.Name }}</h4>
+                    <p class="reward-description">{{ reward.Description }}</p>
+                    <p class="reward-stock">
+                        {% if reward.Stock is not none %}
+                            Còn lại: <span class="stock-count">{{ reward.Stock }}</span>
+                        {% else %}
+                            <span class="stock-unlimited">Không giới hạn</span>
+                        {% endif %}
+                    </p>
+                </div>
+
+                {# --- Action Section --- #}
+                <div class="reward-action">
+                    <span class="reward-cost">{{ reward.PointCost }} điểm</span>
+                    <form action="{{ url_for('redeem_view', reward_id=reward.RewardID) }}" method="POST" class="redeem-form">
+                         {# If using WTForms extensively, add CSRF token here #}
+                         {# {{ some_form.hidden_tag() }} #}
+                         {% if user_points >= reward.PointCost and (reward.Stock is none or reward.Stock > 0) %}
+                             <button type="submit" class="btn btn-redeem">Đổi</button>
+                         {% elif reward.Stock is not none and reward.Stock <= 0 %}
+                              <button type="button" class="btn btn-redeem disabled" disabled title="Đã hết hàng">Hết hàng</button>
+                         {% else %}
+                              <button type="button" class="btn btn-redeem disabled" disabled title="Không đủ điểm">Không đủ điểm</button>
+                         {% endif %}
+                    </form>
+                </div>
+            </div> {# End reward-card #}
+            {% endfor %}
+        </div> {# End rewards-grid #}
+    {% else %}
+        <p class="no-data-message">Hiện chưa có phần thưởng nào.</p>
+    {% endif %}
+</div> {# End exchange-container #}
+{% endblock %}

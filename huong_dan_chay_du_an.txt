@@ -1,0 +1,141 @@
+========================================
+HƯỚNG DẪN CHẠY DỰ ÁN CHAMPIONS LEAGUE DASHBOARD
+========================================
+
+File này sẽ hướng dẫn bạn các bước cần thiết để cài đặt và chạy dự án trên máy của bạn.
+
+**Mục lục:**
+1.  Yêu cầu Hệ thống (Prerequisites)
+2.  Cài đặt Database (SQL Server)
+3.  Thiết lập Môi trường Python
+4.  Chạy Script Lấy Dữ liệu Ban đầu
+5.  Chạy Ứng dụng Web (Flask)
+6.  Sử dụng Ứng dụng
+7.  Gỡ rối (Troubleshooting)
+
+----------------------------------------
+1. YÊU CẦU HỆ THỐNG (Prerequisites)
+----------------------------------------
+
+Trước khi bắt đầu, hãy đảm bảo bạn đã cài đặt các phần mềm sau:
+
+*   **Python:** Phiên bản 3.7 trở lên được khuyến nghị. Bạn có thể tải về từ [python.org](https://www.python.org/downloads/). Đảm bảo chọn "Add Python to PATH" trong quá trình cài đặt.
+*   **pip:** Trình quản lý gói Python, thường được cài đặt sẵn cùng với Python.
+*   **SQL Server:** Một phiên bản SQL Server đang chạy.
+    *   **SQL Server Express Edition:** Là phiên bản miễn phí, phù hợp cho việc phát triển và thử nghiệm. Bạn có thể tải về từ trang web của Microsoft.
+    *   Trong quá trình cài đặt SQL Server, hãy lưu ý **Tên Instance** (Instance Name) của server (ví dụ: `SQLEXPRESS` hoặc tên mặc định `MSSQLSERVER`) và chọn chế độ **Authentication 
+
+----------------------------------------
+2. CÀI ĐẶT DATABASE (SQL Server)
+----------------------------------------
+
+Các bước sau thực hiện bằng SQL Server Management Studio (SSMS):
+
+1.  **Kết nối đến SQL Server:** Mở SSMS và kết nối đến Instance SQL Server bạn đã cài đặt.
+2.  **Tạo Database:**
+    *   Mở một cửa sổ truy vấn mới (New Query).
+    *   Chạy lệnh sau để tạo database:
+        ```sql
+        CREATE DATABASE ChampionsLeague;
+        GO
+        ```
+3.  **Chạy các Script SQL tạo Schema:**
+    *   **QUAN TRỌNG:** Bạn cần chạy các file script `.sql` theo **đúng thứ tự** sau để đảm bảo các khóa ngoại và phụ thuộc được tạo chính xác. Chạy từng file một trong SSMS, đảm bảo bạn đang chọn đúng database `ChampionsLeague` trước khi chạy.
+    *   **File 1: `c1_taobang.sql`**
+        *   **Cách chạy:** Mở file này trong SSMS, chọn database `ChampionsLeague`, và nhấn Execute (F5). **LƯU Ý:** File này sẽ xóa toàn bộ dữ liệu hiện có trong các bảng nếu chạy lại.
+    *   **File 2: `udate_standings_finished.sql`**
+        *   **Mục đích:** Tạo trigger tự động cập nhật bảng `Standings` khi một trận đấu trong bảng `Matches` được cập nhật hoặc insert ở trạng thái 'Finished' và thuộc vòng bảng.
+        *   **Cách chạy:** Mở file này, chọn database `ChampionsLeague`, và nhấn Execute (F5).
+    *   **File 3: `udate_standings_live.sql` **
+        *   **Mục đích:** Tạo một View SQL để tính toán bảng xếp hạng live (tạm thời) dựa trên các trận đang diễn ra.
+        *   **Cách chạy:** Mở file này, chọn database `ChampionsLeague`, và nhấn Execute (F5).
+4.  **Kiểm tra Cấu hình Kết nối:**
+    *   Mở các file Python (`app.py`) và kiểm tra các biến cấu hình database ở đầu file:
+        ```python
+        DB_SERVER = "LAPTOP-37LVJOV9" # <<-- THAY BẰNG TÊN SERVER/INSTANCE CỦA BẠN
+        DB_DATABASE = "ChampionsLeague" # <<-- Giữ nguyên nếu tên DB là ChampionsLeague
+        # DB_USER = "your_user"       # <<-- Bỏ comment và điền nếu dùng SQL Login, dự án của em không dùng DB_USER
+        # DB_PASSWORD = "your_password" # <<-- Bỏ comment và điền nếu dùng SQL Login, dự án của em không dung DB_PASSWORD
+        ```
+
+----------------------------------------
+3. THIẾT LẬP MÔI TRƯỜNG PYTHON
+----------------------------------------
+
+  **Cài đặt các Thư viện Python cần thiết:** Chạy lệnh sau để cài đặt Flask và pymssql:
+    ```bash
+    pip install Flask pymssql requests
+    ```
+
+----------------------------------------
+4. CHẠY SCRIPT LẤY DỮ LIỆU BAN ĐẦU (NẾU CÓ)
+----------------------------------------
+
+*   **Nếu bạn có script `fetch_matches.py` để lấy dữ liệu ban đầu từ API:**
+    2.  Chạy script:
+        ```bash
+        python fetch_matches.py
+        ```
+    3.  Script này sẽ kết nối API (cần có API Key hợp lệ), lấy dữ liệu trận đấu và chèn/cập nhật vào bảng `Matches` và `Teams` trong database. Trigger `UpdateStandings_AfterInsertOrUpdate` sẽ tự động cập nhật bảng `Standings` cho các trận đấu vòng bảng đã kết thúc.
+    4.  **Lưu ý:** Bạn có thể cần chạy script này định kỳ để cập nhật dữ liệu mới nhất.
+
+----------------------------------------
+5. CHẠY ỨNG DỤNG WEB (Flask)
+----------------------------------------
+
+1.  **Đảm bảo bạn đang ở trong thư mục gốc của dự án** và môi trường ảo đã được kích hoạt (nếu sử dụng).
+2.  **Chạy file `app.py`:**
+    ```bash
+    python app.py
+    ```
+3.  **Quan sát Output trên Terminal:** Bạn sẽ thấy các dòng log tương tự như:
+    ```
+     * Serving Flask app 'app'
+     * Debug mode: on
+     WARNING: This is a development server. Do not use it in a production deployment.
+      Use a production WSGI server instead.
+     * Running on http://127.0.0.1:5000
+     Press CTRL+C to quit
+     * Restarting with stat
+     * Debugger is active!
+     * Debugger PIN: xxx-xxx-xxx
+    --- DB Connection Successful ---  (Khi có request đầu tiên)
+    ```
+    *   Dòng `Running on http://127.0.0.1:5000` cho biết địa chỉ để truy cập ứng dụng web.
+    *   `Debug mode: on` nghĩa là server sẽ tự khởi động lại nếu bạn sửa code và sẽ hiển thị lỗi chi tiết trên trình duyệt (chỉ dùng khi phát triển).
+4.  **Truy cập Ứng dụng Web:** Mở trình duyệt web và truy cập địa chỉ `http://127.0.0.1:5000`.
+5.  **Giữ Terminal Mở:** Cửa sổ terminal đang chạy `python app.py` cần được giữ mở trong suốt quá trình bạn sử dụng ứng dụng web, vì nó chính là server đang phục vụ trang web. Để dừng server, nhấn `Ctrl + C` trong cửa sổ terminal đó.
+
+----------------------------------------
+6. SỬ DỤNG ỨNG DỤNG
+----------------------------------------
+
+*   **Trang chủ (`/`)**: Hiển thị danh sách các trận đấu sắp tới (Scheduled) và hai nút điều hướng.
+*   **Nút "LEAGUE STAGE" (`/league-stage`)**: Hiển thị bảng xếp hạng các đội ở vòng bảng. Click vào tên đội để xem chi tiết các trận đấu của đội đó.
+*   **Trang Chi tiết Đội (`/team/<id>/matches`)**: Hiển thị danh sách các trận đấu (đã diễn ra và sắp tới) của đội được chọn. Có nút "Back to Standings".
+*   **Nút "KNOCKOUT STAGE" (`/knockout-stage`)**: Hiển thị các cặp đấu của các vòng knockout (Playoffs, R16, QF, SF, Final). Các vòng chưa có dữ liệu sẽ hiển thị ô "TBD vs TBD". Click vào một cặp đấu có dữ liệu để xem chi tiết 2 lượt trận (nếu có) trong tooltip.
+*   **Tooltip Knockout**: Click vào một ô cặp đấu knockout để xem chi tiết lượt đi/về và tổng tỷ số (nếu có). Click ra ngoài tooltip hoặc nhấn `Esc` để ẩn nó.
+
+----------------------------------------
+7. GỠ RỐI (Troubleshooting)
+----------------------------------------
+
+*   **Lỗi Kết nối Database:**
+    *   Kiểm tra lại `DB_SERVER` trong `app.py`.
+    *   Đảm bảo SQL Server đang chạy.
+    *   Kiểm tra chế độ Authentication (Windows hay SQL Server Login) và thông tin đăng nhập (nếu cần).
+    *   Đảm bảo tường lửa không chặn kết nối đến SQL Server.
+*   **Lỗi Python `ModuleNotFoundError`:** Bạn chưa cài đặt thư viện cần thiết. Chạy lại `pip install Flask pymssql requests`. Đảm bảo môi trường ảo được kích hoạt (nếu dùng).
+*   **Trang Web Trắng / Lỗi Server (500 Internal Server Error):** Kiểm tra cửa sổ terminal đang chạy `python app.py`. Flask thường sẽ hiển thị chi tiết lỗi Python ở đó (ví dụ: lỗi cú pháp SQL, lỗi template Jinja2, lỗi logic trong Python).
+*   **Dữ liệu không hiển thị đúng:**
+    *   Kiểm tra log terminal của Flask xem có lỗi query DB không.
+    *   Kiểm tra dữ liệu trực tiếp trong database bằng SSMS.
+    *   Kiểm tra tên biến và cấu trúc dữ liệu được truyền vào template có khớp với cách template truy cập không.
+    *   Đối với Knockout Stage, kiểm tra `KNOCKOUT_STAGES_ORDER` và tên `Stage` trong DB có khớp không.
+*   **CSS/JS không hoạt động:**
+    *   Kiểm tra đường dẫn file trong thẻ `<link>` và `<script>` trong các file HTML (đảm bảo dùng `url_for('static', filename='...')`).
+    *   Mở Developer Tools của trình duyệt (F12), kiểm tra tab "Console" xem có lỗi JavaScript không và tab "Network" xem file CSS/JS có được tải về thành công không (status 200).
+    *   Thử xóa cache trình duyệt (Ctrl+Shift+R hoặc Cmd+Shift+R).
+*   **Tooltip không hiện:** Mở Console trình duyệt (F12), kiểm tra các log từ `knockout_script.js` để xem lỗi xảy ra ở đâu (gắn listener, tìm phần tử, fetch API,...).
+
+Chúc bạn chạy dự án thành công!

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Matches - {{ team.TeamName }}{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('index') }}" class="back-button">« Home</a>
+    <div class="team-matches-container">
+        <h2>
+            <img src="{{ team.Crest or url_for('static', filename='default_crest.png') }}" alt="{{ team.TeamName }} crest" class="team-crest-header">
+            Matches for {{ team.TeamName }}
+        </h2>
+
+        {% if matches %}
+        <ul class="match-list">
+            {% for match in matches %}
+            {# Thêm title attribute #}
+            <li class="match-item" title="ID: {{ match.MatchID }} | Stage: {{ match.Stage }} | Status: {{ match.Status }}">
+                <span class="match-teams">
+                    <img src="{{ match.HomeTeamCrest or url_for('static', filename='default_crest.png') }}" alt="{{ match.HomeTeamName }} crest" class="team-crest-small">
+                    {{ match.HomeTeamName }}
+                    <span class="vs-separator">vs</span>
+                    {{ match.AwayTeamName }}
+                    <img src="{{ match.AwayTeamCrest or url_for('static', filename='default_crest.png') }}" alt="{{ match.AwayTeamName }} crest" class="team-crest-small">
+                </span>
+                <span class="match-score">
+                    {{ match.HomeScore if match.HomeScore is not none else '-' }} - {{ match.AwayScore if match.AwayScore is not none else '-' }}
+                </span>
+                <span class="match-datetime">
+                    {{ match.MatchDateTime.strftime('%d/%m/%Y %H:%M') if match.MatchDateTime else 'N/A' }} ({{ match.Stage }}) - {{ match.Status }}
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="no-data-message">No matches found for this team.</p>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,126 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title will be set by child templates -->
+    <title>{% block title %}Champions League{% endblock %}</title>
+    <!-- Link to the correct CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Optional: Add Font Awesome for icons (if you want them) -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> -->
+
+    {# Add basic styling for flash messages and user nav if not in style.css #}
+    <style>
+        .flash-messages-old-layout { padding: 1rem 0; }
+        .alert { padding: 0.8rem 1.2rem; margin-bottom: 1rem; border: 1px solid transparent; border-radius: 0.3rem; display: flex; justify-content: space-between; align-items: center; background-color: #f8f9fa; color: #212529; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .alert-success { color: #0f5132; background-color: #d1e7dd; border-color: #badbcc; }
+        .alert-danger { color: #842029; background-color: #f8d7da; border-color: #f5c2c7; }
+        .alert-warning { color: #664d03; background-color: #fff3cd; border-color: #ffecb5; }
+        .alert-info { color: #055160; background-color: #cff4fc; border-color: #b6effb; }
+        .alert-secondary { color: #41464b; background-color: #e2e3e5; border-color: #d3d6d8; }
+        .alert .btn-close { background: none; border: none; font-size: 1.2rem; cursor: pointer; padding: 0 0.5rem; color: inherit; opacity: 0.7; }
+        .alert .btn-close:hover { opacity: 1; }
+
+        .user-nav-old-layout {
+            text-align: center; /* Center the nav links */
+            padding: 0.5rem 0;
+            margin-bottom: 1rem; /* Space below nav */
+            font-size: 0.9em;
+        }
+        .user-nav-old-layout a,
+        .user-nav-old-layout span {
+            color: var(--text-lighter, #ccc); /* Use CSS variable or fallback */
+            text-decoration: none;
+            margin: 0 5px; /* Space between links */
+        }
+        .user-nav-old-layout a:hover {
+            color: var(--accent-color, #f0c400); /* Use CSS variable or fallback */
+            text-decoration: underline;
+        }
+        .admin-link { /* Specific style for admin link */
+             color: yellow !important; /* Make it stand out */
+             font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Video and Overlay -->
+    <video autoplay loop muted playsinline id="bg-video">
+        <source src="{{ url_for('static', filename='background.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="video-overlay"></div>
+
+    <!-- Header -->
+    <header>
+        <h1>Champions League Dashboard</h1>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Main Content Area -->
+        <main id="contentArea"> {# Style this ID in style.css #}
+            {# --- FLASH MESSAGES --- #}
+            <div class="flash-messages-old-layout">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                        {% set alert_class = 'alert-' + category if category in ['success', 'danger', 'warning', 'info'] else 'alert-secondary' %}
+                        <div class="alert {{ alert_class }}" role="alert">
+                            <span>{{ message }}</span>
+                            <button type="button" class="btn-close" onclick="this.parentElement.style.display='none';" aria-label="Close">×</button>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+            {# --- END FLASH MESSAGES --- #}
+
+            {# --- USER NAVIGATION --- #}
+            <nav class="user-nav-old-layout">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('league_stage_view') }}">League Stage</a> |
+                    <a href="{{ url_for('knockout_stage_view') }}">Knockout</a> |
+                    <a href="{{ url_for('predict_view') }}">Predictions</a> |
+                    <a href="{{ url_for('exchange_view') }}">Exchange</a> |
+
+                    {# ---vvv--- ADDED ADMIN LINK CONDITION ---vvv--- #}
+                    {% if current_user.is_admin %}
+                        <a href="{{ url_for('admin.dashboard') }}" class="admin-link">Admin Panel</a> | {# Added class for styling #}
+                    {% endif %}
+                    {# ---^^^--- END ADMIN LINK CONDITION ---^^^--- #}
+
+                    <span>{{ current_user.username }} ({{ current_user.points_balance }} tokens)</span> |
+                    <a href="{{ url_for('logout') }}">Log Out</a>
+                {% else %}
+                     <a href="{{ url_for('league_stage_view') }}">League Stage</a> |
+                     <a href="{{ url_for('knockout_stage_view') }}">Knockout</a> |
+                    <a href="{{ url_for('login') }}">Log In</a> |
+                    <a href="{{ url_for('register') }}">Register</a>
+                {% endif %}
+            </nav>
+            {# --- END USER NAVIGATION --- #}
+
+
+            {% block content %}
+            {# Child templates replace this block #}
+            {% endblock %}
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        {# Use the context processor 'now' #}
+        <p>© {{ now().year }} Champions League Dashboard Project</p>
+    </footer>
+
+    <!-- Base JavaScript file -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <!-- Block for page-specific scripts -->
+    {% block scripts %}{% endblock %}
+</body>
+</html>

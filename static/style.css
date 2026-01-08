@@ -1,0 +1,1160 @@
+/* static/css/style.css */
+/* === Paste your ENTIRE "old, but well-executed style.css" content here === */
+
+/* === Basic Styles & General Layout === */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #eee;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #1a1a1a;
+}
+
+/* === Video Background === */
+#bg-video {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    min-width: 100%; min-height: 100%;
+    width: auto; height: auto;
+    z-index: -100;
+    object-fit: cover;
+    filter: brightness(0.35);
+}
+
+.video-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -99;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* === Header === */
+header {
+    background-color: rgba(0, 31, 63, 0.7); /* Original header style */
+    color: #fff;
+    padding: 15px 0;
+    text-align: center; /* Center the H1 */
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* === User Navigation (Added - Style as needed) === */
+.user-nav-old-layout {
+    text-align: center;
+    padding: 10px 0;
+    margin-bottom: 15px; /* Space below nav */
+    background-color: rgba(0,0,0,0.2); /* Subtle background */
+    font-size: 0.9em;
+    position: relative; /* Ensure it's above video */
+    z-index: 1;
+}
+.user-nav-old-layout a,
+.user-nav-old-layout span {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 8px; /* Space between links */
+    transition: color 0.2s ease;
+}
+.user-nav-old-layout a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+.user-nav-old-layout span {
+    color: #fff; /* Make username/points stand out slightly */
+    font-weight: 500;
+}
+
+
+/* === Main Content Container === */
+.main-container {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    padding: 20px 15px;
+}
+
+/* === Main Content Area === */
+main#contentArea { /* Target the ID from base.html */
+    max-width: 1200px;
+    width: 100%;
+    padding: 30px;
+    background-color: rgba(15, 15, 15, 0.75);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    color: #eee;
+}
+
+/* === Footer === */
+footer {
+    text-align: center;
+    margin-top: auto;
+    padding: 15px 0;
+    color: #bbb;
+    font-size: 0.85em;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    /* Removed background to let video show through */
+    background-color: transparent;
+}
+footer p { margin: 0; }
+
+
+/* === Navigation Buttons (Trang chủ) === */
+.navigation-buttons {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.navigation-buttons button {
+    padding: 12px 25px;
+    margin: 5px 10px;
+    font-size: 1em;
+    cursor: pointer;
+    background-color: #0d6efd; /* Keeping original blue button */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.navigation-buttons button:hover { background-color: #0b5ed7; }
+.navigation-buttons button:active { transform: translateY(1px); }
+
+/* === Back Button (Nút quay lại) === */
+.back-button {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-bottom: 25px;
+    font-size: 0.9em;
+    cursor: pointer;
+    background-color: rgba(108, 117, 125, 0.6);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+.back-button:hover { background-color: rgba(90, 98, 104, 0.8); }
+
+/* === Horizontal Rule (Đường kẻ ngang) === */
+hr, hr.divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 2rem 0;
+}
+
+/* === Team Crest Styles (Logo đội) === */
+.team-crest, .team-logo-card, .team-crest-small, .team-crest-bracket {
+    width: 16px; /* SMALLER SIZE */
+    height: 16px;/* SMALLER SIZE */
+    vertical-align: middle;
+    margin-right: 8px; /* SMALLER MARGIN */
+    object-fit: contain;
+    flex-shrink: 0; /* Added for flex */
+}
+.match-card .away-team-card .team-logo-card { margin-right: 0; margin-left: 8px; } /* Adjust away logo */
+.team-crest-header { width: 30px; height: 30px; vertical-align: middle; margin-right: 12px; object-fit: contain; }
+
+/* === General Section Title === */
+.section-title, main#contentArea h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #fff;
+    font-size: 1.6em; /* Adjusted from 1.5em */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+/* === No Data Message === */
+.no-data-message { text-align: center; margin-top: 20px; color: #aaa; }
+
+/* === STYLE FOR SCHEDULED MATCHES (Homepage Cards) === */
+.scheduled-matches-container { margin-bottom: 30px; }
+.scheduled-matches-container h2 { text-align: center; margin-bottom: 25px; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+.stage-group { margin-bottom: 30px; }
+.match-stage-header { background-color: rgba(0, 31, 63, 0.6); padding: 10px 15px; font-size: 1em; font-weight: 600; color: #e0e0e0; border: 1px solid rgba(255, 255, 255, 0.15); border-bottom: none; border-radius: 5px 5px 0 0; margin-bottom: 0; text-transform: uppercase; letter-spacing: 0.5px; }
+.match-card-list { background-color: transparent; padding: 15px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 15px; }
+a.match-card-link { display: block; color: inherit; text-decoration: none; background-color: rgba(0, 0, 0, 0.3); border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.1); transition: transform 0.2s ease, box-shadow 0.2s ease; overflow: hidden; }
+.match-card { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; }
+a.match-card-link:hover { transform: scale(1.02); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
+.match-card .team-column { display: flex; align-items: center; flex-basis: 42%; overflow: hidden; }
+.match-card .home-team-card { justify-content: flex-start; }
+.match-card .away-team-card { justify-content: flex-end; }
+.match-card .home-team-card .team-logo-card { order: 0; }
+.match-card .home-team-card .team-name-card { order: 1; }
+.match-card .away-team-card .team-name-card { order: 0; }
+.match-card .away-team-card .team-logo-card { order: 1; }
+.match-card .team-name-card { font-size: 0.95em; color: #f0f0f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.match-card .time-column { flex-basis: auto; flex-shrink: 0; text-align: center; font-size: 0.85em; color: #ccc; border-left: 1px solid rgba(255, 255, 255, 0.1); border-right: 1px solid rgba(255, 255, 255, 0.1); padding: 5px 10px; margin: 0 10px; display: flex; flex-direction: column; line-height: 1.4; align-items: center; }
+.match-card .match-day { font-weight: 500; }
+.match-card .match-kickoff { font-size: 1.1em; font-weight: bold; color: #fff; }
+
+/* === Standings Table Styles (Bảng xếp hạng) === */
+.standings-table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: rgba(0, 0, 0, 0.3); }
+.standings-table th, .standings-table td { border: 1px solid rgba(255, 255, 255, 0.15); padding: 10px 12px; text-align: center; vertical-align: middle; font-size: 0.95em; }
+.standings-table th { background-color: rgba(0, 31, 63, 0.7); font-weight: bold; color: #fff; text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.5px; }
+.standings-table .th-team, .standings-table .td-team { text-align: left; width: 40%; }
+.standings-table .td-team a { color: #bbe1fa; text-decoration: none; display: inline-flex; align-items: center; padding: 3px 6px; border-radius: 4px; transition: background-color 0.2s ease, transform 0.2s ease; }
+.standings-table .td-team a:hover { color: #fff; background-color: rgba(255, 255, 255, 0.15); transform: scale(1.03); }
+.standings-table tbody tr { transition: background-color 0.2s ease; }
+.standings-table tbody tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.04); }
+.standings-table tbody tr:hover { background-color: rgba(255, 255, 255, 0.1); } /* Slightly lighter hover */
+
+/* === Match List Styles (Trang chi tiết đội) === */
+.team-matches-container h2 { text-align: center; margin-bottom: 25px; color: #fff; display: flex; align-items: center; justify-content: center; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+.match-list { list-style: none; padding: 0; }
+.match-item { background-color: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 5px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.match-item .match-teams { font-weight: normal; flex-basis: 100%; text-align: center; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; color: #f0f0f0; }
+.match-item .vs-separator { margin: 0 10px; color: #aaa; }
+.match-item .match-score { font-size: 1.1em; font-weight: bold; color: #ffca2c; text-align: center; order: 2; flex-basis: 100%; padding: 0; margin-top: 5px; margin-bottom: 5px; }
+.match-item .match-datetime { font-size: 0.9em; color: #ccc; flex-basis: 100%; text-align: center; margin-top: 8px; order: 3; }
+@media (min-width: 768px) { .match-item { flex-wrap: nowrap; } .match-item .match-teams { flex-basis: 45%; justify-content: center; margin-bottom: 0; order: 1; } .match-item .match-score { flex-basis: 15%; order: 2; margin: 0; } .match-item .match-datetime { flex-basis: 40%; text-align: right; order: 3; margin-top: 0; } }
+
+/* === STYLE CHO KHU VỰC KNOCKOUT STAGE (Layout Grid) === */
+.knockout-stage-section { margin-bottom: 40px; }
+.stage-title { text-align: center; color: #ffca2c; font-size: 1.4em; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); text-transform: uppercase; letter-spacing: 1px; }
+.knockout-round-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.fixture.knockout-fixture { background-color: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 6px; padding: 15px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; cursor: pointer; transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease; min-height: 80px; justify-content: center; }
+.fixture.knockout-fixture:hover { background-color: rgba(255, 255, 255, 0.08); box-shadow: 0 3px 8px rgba(0,0,0,0.4); transform: translateY(-2px); }
+.fixture.knockout-fixture .team { display: flex; align-items: center; font-size: 0.95em; color: #eee; }
+.fixture.knockout-fixture .team span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; margin: 0 8px; }
+.fixture.knockout-fixture.placeholder { background-color: rgba(50, 50, 50, 0.4); border-style: dashed; border-color: rgba(255, 255, 255, 0.2); cursor: default; opacity: 0.7; }
+.fixture.knockout-fixture.placeholder:hover { background-color: rgba(50, 50, 50, 0.4); box-shadow: none; transform: none; }
+.fixture.knockout-fixture.placeholder .team span { color: #aaa; font-style: italic; }
+.fixture.knockout-fixture.placeholder.final-fixture { border: 2px dashed #aaa; }
+
+/* === TOOLTIP STYLES === */
+.click-tooltip { background-color: #282828; color: #e0e0e0; padding: 15px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); z-index: 1050; min-width: 320px; max-width: 450px; font-size: 0.9em; line-height: 1.5; position: absolute; display: none; opacity: 0; visibility: hidden; transition: opacity 0.2s ease; }
+.click-tooltip.visible { display: block; opacity: 1; visibility: visible; }
+.click-tooltip .tooltip-leg { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.click-tooltip .tooltip-leg:last-of-type { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.click-tooltip h3 { margin-top: 0; margin-bottom: 10px; color: #ffca2c; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.5px; padding-bottom: 5px; border-bottom: 1px dashed rgba(255, 255, 255, 0.15); font-weight: 600; }
+.click-tooltip p { margin: 5px 0; display: flex; justify-content: space-between; align-items: center; }
+.click-tooltip .tooltip-teams { display: flex; align-items: center; gap: 8px; flex-basis: 40%; }
+.click-tooltip .tooltip-teams:last-of-type { justify-content: flex-end; }
+.click-tooltip .team-crest-tooltip { width: 18px; height: 18px; object-fit: contain; background-color: rgba(255, 255, 255, 0.05); border-radius: 3px; padding: 1px; }
+.click-tooltip .tooltip-score { font-weight: bold; font-size: 1.2em; flex-grow: 1; text-align: center; color: #fff; padding: 0 10px; }
+.click-tooltip .tooltip-match-meta { display: flex; justify-content: space-between; font-size: 0.8em; color: #bbb; margin-top: 8px; }
+.click-tooltip .tooltip-status { font-style: italic; margin-left: 10px; }
+.click-tooltip .aggregate-score-tooltip { text-align: center; margin-top: 15px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-weight: bold; font-size: 0.95em; color: #ffca2c; }
+
+/* --- ADDED: Basic Styles for Flash Messages & New User Nav --- */
+.flash-messages-old-layout {
+    padding: 0 15px; /* Match main content padding */
+    margin-bottom: 15px;
+}
+.flash-messages-old-layout .alert {
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff; /* Default light text */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    font-size: 0.95em;
+}
+/* Darker themed alerts */
+.flash-messages-old-layout .alert-success { background-color: #198754; border: 1px solid #157347; }
+.flash-messages-old-layout .alert-danger { background-color: #dc3545; border: 1px solid #b02a37; }
+.flash-messages-old-layout .alert-warning { background-color: #ffc107; border: 1px solid #d39e00; color: #333; } /* Dark text for yellow */
+.flash-messages-old-layout .alert-info { background-color: #0dcaf0; border: 1px solid #0aa3c2; }
+.flash-messages-old-layout .alert-secondary { background-color: #6c757d; border: 1px solid #565e64; }
+
+.flash-messages-old-layout .alert .btn-close {
+    background: none; border: none; color: inherit;
+    font-size: 1.5rem; font-weight: bold; opacity: 0.7;
+    cursor: pointer; line-height: 1; padding: 0 0.5rem; margin-left: 1rem;
+}
+.flash-messages-old-layout .alert .btn-close:hover { opacity: 1; }
+.flash-messages-old-layout .alert-warning .btn-close { color: #333; } /* Dark cross */
+
+/* === ADD THESE STYLES FOR AUTH FORMS === */
+
+.auth-form-container {
+    max-width: 480px; /* Set a max width for the form */
+    margin: 2rem auto; /* Center horizontally, add top/bottom margin */
+    padding: 2rem 2.5rem; /* Inner padding */
+    background-color: rgba(30, 35, 60, 0.9); /* Slightly different dark blue */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.auth-form-container h1 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 2rem; /* More space below heading */
+    font-size: 1.8em;
+    font-weight: 600;
+}
+
+/* Styling for the form group generated by the macro */
+.auth-form-container .form-group {
+    margin-bottom: 1.3rem; /* Spacing between fields */
+}
+
+/* Styling for labels */
+.auth-form-container .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #ccc; /* Lighter label text */
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+/* Styling for input fields */
+.auth-form-container .form-control {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.9rem; /* Slightly larger padding */
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #eee;
+    background-color: rgba(0, 0, 0, 0.3); /* Darker input background */
+    background-clip: padding-box;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    appearance: none;
+    border-radius: 4px;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+.auth-form-container .form-control::placeholder { /* Style placeholder text */
+    color: #888;
+    opacity: 1;
+}
+.auth-form-container .form-control:focus {
+    color: #eee;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-color: #f0c400; /* Accent color focus */
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(240, 196, 0, 0.2); /* Accent focus shadow */
+}
+
+/* Styling for checkbox area */
+.auth-form-container .form-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.3rem; /* Consistent spacing */
+    padding-left: 0; /* Reset padding if needed */
+}
+.auth-form-container .form-check-input {
+    width: 1em; /* Standard checkbox size */
+    height: 1em;
+    margin-top: 0.1em; /* Align better with text */
+    margin-right: 0.6rem;
+    flex-shrink: 0; /* Prevent shrinking */
+    cursor: pointer;
+}
+.auth-form-container .form-check-label {
+    margin-bottom: 0;
+    font-size: 0.9em;
+    color: #ccc;
+    cursor: pointer;
+}
+
+/* Styling for buttons within the auth form */
+.auth-form-container .btn {
+    width: 100%; /* Full width button */
+    padding: 0.75rem 1rem; /* Larger button padding */
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-top: 0.5rem; /* Space above button */
+    border: none; /* Remove default border */
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+/* Specific button colors (can use btn-primary, btn-success classes) */
+.auth-form-container .btn-primary { background-color: #0d6efd; }
+.auth-form-container .btn-primary:hover { background-color: #0b5ed7; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+.auth-form-container .btn-success { background-color: #198754; }
+.auth-form-container .btn-success:hover { background-color: #157347; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+
+
+/* Styling for the link below the form */
+.auth-footer-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Separator line */
+    font-size: 0.9em;
+    color: #ccc;
+}
+.auth-footer-link a {
+    color: #f0c400; /* Accent color link */
+    font-weight: 500;
+    text-decoration: none;
+}
+.auth-footer-link a:hover { text-decoration: underline; }
+
+/* Styling for error messages */
+.auth-form-container .invalid-feedback span {
+    display: block; /* Ensure errors show */
+    width: 100%;
+    margin-top: .25rem;
+    font-size: .875em;
+    color: #f1aeb5; /* Lighter red */
+}
+.auth-form-container .form-group.has-error .form-control {
+    border-color: #dc3545; /* Red border on error */
+}
+/* Add has-error class to form-group if field has errors (can be done via JS or modifying macro) */
+/* Simpler: Style direct invalid-feedback */
+.auth-form-container .form-group .invalid-feedback {
+     margin-top: 0.3rem;
+}
+
+/* static/css/style.css */
+
+.user-points-display {
+    text-align: center;
+    font-size: 1.2em;
+    margin-bottom: 1.5rem;
+    color: var(--text-heading);
+}
+.user-points-display strong {
+    color: var(--accent-color); /* Highlight points */
+}
+
+.exchange-container h3 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--text-lighter);
+    text-transform: none; /* Override general uppercase if desired */
+    font-weight: 500;
+}
+
+.rewards-grid {
+    display: grid;
+    /* Adjust minmax for desired card width, auto-fit creates columns */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.8rem; /* Spacing between cards */
+}
+
+.reward-card {
+    background-color: var(--dark-bg-tertiary); /* Slightly different dark shade */
+    border-radius: 8px;
+    overflow: hidden; /* Ensures image corners match border-radius */
+    display: flex;
+    flex-direction: column; /* Stack image, info, action */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.reward-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.reward-image-container {
+    width: 100%;
+    height: 160px; /* Fixed height for image area */
+    background-color: #f0f0f0; /* Fallback background */
+    display: flex; /* Center image if it's smaller */
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Hide parts of image that don't fit */
+}
+
+.reward-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Fit image within container, preserving aspect ratio */
+    /* Use 'cover' if you want images to fill the container, potentially cropping */
+    /* object-fit: cover; */
+}
+
+.reward-info {
+    padding: 1rem 1.2rem;
+    flex-grow: 1; /* Allows info section to take up available space */
+}
+
+.reward-name {
+    font-size: 1.15em;
+    font-weight: 600;
+    color: var(--text-heading);
+    margin-bottom: 0.5rem;
+}
+
+.reward-description {
+    font-size: 0.9em;
+    color: var(--text-lighter);
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+}
+
+.reward-stock {
+    font-size: 0.85em;
+    color: var(--text-lighter);
+    opacity: 0.8;
+}
+.stock-count {
+    font-weight: bold;
+    color: var(--text-light);
+}
+.stock-unlimited {
+    font-style: italic;
+}
+
+.reward-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+    background-color: rgba(0, 0, 0, 0.2); /* Slightly different footer background */
+    border-top: 1px solid var(--border-color);
+}
+
+.reward-cost {
+    font-size: 1em;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.btn-redeem {
+    padding: 0.4rem 1rem;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--accent-color); /* Use accent color for button */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.btn-redeem:hover {
+    background-color: #e0b400; /* Darker shade of accent */
+    color: #fff;
+}
+
+.btn-redeem.disabled {
+    background-color: #555; /* Grey background for disabled */
+    color: #aaa;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+.btn-redeem.disabled:hover {
+    background-color: #555; /* No hover effect for disabled */
+}
+
+.predict-container h3 { /* Style for "Trận đấu sắp diễn ra" and "Lịch sử dự đoán" */
+    text-align: center;
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-lighter);
+    text-transform: none;
+    font-weight: 500;
+    font-size: 1.2em;
+}
+
+.predict-match-list { /* Container for the new cards */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Space between cards */
+}
+
+.predict-match-card-v2 {
+    background-color: var(--dark-bg-tertiary);
+    border-radius: 8px; /* Slightly more rounded */
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px rgba(0,0,0, 0.2);
+}
+
+.predict-match-header { /* Keep this styling */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    color: var(--text-lighter);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-color);
+    opacity: 0.9;
+}
+
+.predict-form-layout-v2 {
+    display: flex;
+    align-items: center; /* Vertically align items in the row */
+    justify-content: space-between; /* Push teams to sides, score in middle */
+    gap: 1rem; /* Add some gap */
+    margin-bottom: 0.5rem; /* Space before error area */
+}
+
+.predict-team-display-v2 {
+    flex: 1; /* Allow team sections to take available space */
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between crest and name */
+}
+.predict-team-display-v2.home {
+    justify-content: flex-start; /* Align content to the left */
+}
+.predict-team-display-v2.away {
+    justify-content: flex-end; /* Align content to the right */
+}
+
+.predict-crest-v2 { /* Crests for the new layout */
+    width: 28px; /* Make crests a bit more prominent */
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0; /* Don't shrink crest */
+}
+/* Order for away team: Name then Crest */
+.predict-team-display-v2.away .predict-team-name-v2 { order: 1; }
+.predict-team-display-v2.away .predict-crest-v2 { order: 2; }
+
+.predict-team-name-v2 {
+    font-size: 1em; /* Slightly larger team name */
+    font-weight: 500;
+    color: var(--text-light);
+    /* Allow wrapping if needed */
+    /* white-space: nowrap; */
+    /* overflow: hidden; */
+    /* text-overflow: ellipsis; */
+}
+.predict-team-display-v2.away .predict-team-name-v2 {
+    text-align: right;
+}
+
+.predict-score-input-area-v2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Prevent score area from shrinking */
+    gap: 8px; /* Space between inputs and separator */
+}
+
+.predict-score-input-v2 {
+    width: 55px !important; /* Fixed width */
+    height: 40px; /* Taller input */
+    padding: 0.3rem 0.5rem !important;
+    font-size: 1.3em !important; /* Larger score font */
+    font-weight: bold;
+    text-align: center !important;
+    background-color: rgba(0, 0, 0, 0.3); /* Darker input background */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-heading); /* White text */
+    border-radius: 4px;
+    appearance: textfield;         /* Standard property */
+    -moz-appearance: textfield;    /* Firefox specific */
+}
+.predict-score-input-v2::-webkit-outer-spin-button,
+.predict-score-input-v2::-webkit-inner-spin-button { /* Remove spinners in Chrome/Safari */
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.predict-score-separator-v2 {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: var(--text-lighter);
+    padding: 0 5px; /* Add padding around separator */
+    line-height: 40px; /* Match input height */
+}
+
+.predict-error-area {
+    text-align: center;
+    min-height: 1.2em; /* Reserve space for errors */
+    margin-bottom: 1rem; /* Space before submit button */
+}
+
+.predict-error { /* Style for error messages */
+    font-size: 0.85em;
+    color: #ff9c9c; /* Lighter red for better visibility */
+    display: block; /* Ensure it takes its own line if needed */
+}
+
+
+.predict-submit-area-v2 {
+    text-align: center;
+    margin-top: 0.8rem; /* Space above button */
+}
+
+/* Reuse the .btn-predict style if you like it, or define a new one */
+.btn-predict {
+    padding: 0.6rem 2rem; /* Larger button */
+    font-size: 1em;
+    /* ... rest of .btn-predict styles */
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--accent-color);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.btn-predict:hover {
+    background-color: #e0b400;
+}
+
+
+/* --- Responsive adjustments for NEW predict layout --- */
+@media (max-width: 600px) {
+    .predict-form-layout-v2 {
+        flex-direction: column; /* Stack layout vertically */
+        align-items: stretch; /* Stretch items full width */
+        gap: 0.8rem;
+    }
+    .predict-team-display-v2 {
+        justify-content: center !important; /* Center home and away teams */
+        text-align: center !important;
+    }
+    .predict-team-display-v2.away .predict-team-name-v2,
+    .predict-team-display-v2.away .predict-crest-v2 {
+        order: initial; /* Reset order for stacking */
+        text-align: center !important;
+    }
+     .predict-crest-v2 {
+        width: 24px; height: 24px; /* Slightly smaller crests */
+    }
+    .predict-score-input-area-v2 {
+        order: -1; /* Move score inputs to the top when stacked */
+        margin-bottom: 0.8rem;
+    }
+    .predict-team-name-v2 {
+        font-size: 0.95em;
+    }
+}
+
+/* --- Prediction History Table (Ensure crests are small) --- */
+/* Reuse the existing small crest definition */
+.predict-history-table .predict-crest-small {
+    width: var(--crest-size); /* Use the 16px size */
+    height: var(--crest-size);
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* static/css/style.css */
+
+/* --- Add these styles or merge with existing ones --- */
+
+/* --- Predict Page Specific Styles --- */
+h2.section-title {
+    /* (Keep existing style or adjust) */
+    margin-bottom: 0.5rem; /* Less margin */
+}
+
+.current-points-display {
+    text-align: center;
+    margin-bottom: 2rem; /* More space below points */
+    font-size: 1.1em;
+    color: var(--text-lighter);
+}
+
+h3.subsection-title { /* Renamed for clarity */
+    text-align: center;
+    color: var(--text-heading); /* White title */
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.4em; /* Slightly larger */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+hr.section-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 3rem 0;
+}
+
+/* --- Upcoming Matches Prediction Forms --- */
+.predict-form-grid {
+    display: grid;
+    /* Aim for 3 columns, adjust minmax as needed */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem; /* Increased gap */
+}
+
+.predict-card {
+    background-color: transparent; /* Make card background transparent */
+    border-radius: 0; /* No border radius */
+    overflow: visible; /* Allow elements like buttons to look separate */
+    display: flex; /* Use flex to stack header and body */
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+    text-align: center; /* Center text */
+}
+
+.predict-card-header {
+    background-color: transparent; /* No header background */
+    padding: 0;
+    margin-bottom: 0.75rem; /* Space below header */
+    font-size: 0.9em;
+    color: var(--text-lighter);
+    text-align: center;
+    font-weight: 500;
+    width: 100%; /* Take full width */
+}
+
+.predict-card-body {
+    padding: 0; /* Remove card body padding */
+    width: 100%;
+}
+
+.prediction-form-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center form elements */
+}
+
+.prediction-matchup {
+    display: flex;
+    justify-content: space-around; /* Space out teams and VS */
+    align-items: flex-start; /* Align top */
+    width: 100%;
+    margin-bottom: 1rem; /* Space before score inputs */
+}
+
+.predict-team-area {
+    display: flex;
+    flex-direction: column; /* Stack crest and name */
+    align-items: center;
+    text-align: center;
+    width: 35%; /* Adjust width */
+}
+
+.predict-crest-large {
+    width: 45px; /* Larger crest size */
+    height: 45px;
+    object-fit: contain;
+    margin-bottom: 0.5rem;
+}
+
+.predict-team-name-large {
+    font-size: 0.95em;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-bottom: 0.75rem; /* Space below name */
+    min-height: 2.5em; /* Allow space for multi-line names */
+}
+
+/* Score Input Specific Styling */
+.predict-score-input.form-control {
+    width: 65px !important; /* Specific width */
+    padding: 0.5rem 0.5rem;
+    font-size: 1em;
+    text-align: center;
+    background-color: #fff; /* White background */
+    color: #333; /* Dark text */
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    margin: 0 auto; /* Center input within its area */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.predict-score-input::placeholder {
+    color: #999;
+}
+
+
+.predict-vs-large {
+    font-weight: bold;
+    color: var(--text-lighter);
+    font-size: 1.2em;
+    padding-top: 35px; /* Adjust vertical alignment roughly with names */
+    align-self: center; /* Center VS vertically relative to flex container */
+}
+
+.predict-form-error {
+    color: #f8d7da;
+    font-size: 0.8em;
+    margin-top: 4px;
+    min-height: 1em;
+    text-align: center; /* Center error message */
+    width: 100%;
+}
+
+.predict-submit-area {
+    margin-top: 0.5rem; /* Space above button */
+    width: 100%;
+    text-align: center;
+}
+
+.predict-submit-button.btn { /* Style the submit button */
+    background-color: #f0f0f0; /* Light grey background */
+    color: #333; /* Dark text */
+    border: 1px solid #ccc;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.9em;
+    font-weight: 600;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.predict-submit-button.btn:hover {
+    background-color: #e0e0e0; /* Slightly darker grey on hover */
+    border-color: #bbb;
+}
+
+
+/* --- Prediction History Section (Refined) --- */
+.prediction-history-section h3 {
+    /* Inherit general h3.subsection-title */
+     margin-top: 3rem; /* More space before history */
+}
+
+.history-header-row,
+.history-data-row {
+    display: flex;
+    align-items: flex-start; /* Align items top for multiline match info */
+    padding: 0.8rem 0.2rem; /* More vertical, less horizontal */
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9em;
+    color: var(--text-lighter); /* Lighter text for history */
+}
+.history-header-row {
+    font-weight: 600;
+    color: var(--text-light); /* Slightly brighter header */
+    border-bottom-width: 1px; /* Consistent border */
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+.history-data-row:last-child { border-bottom: none; }
+.history-data-row:hover { background-color: var(--hover-bg-light); }
+
+/* Column definitions (adjust flex values as needed) */
+.history-col { padding: 0 8px; } /* Consistent padding */
+
+.history-col-match { flex: 3; text-align: left; }
+.history-col-predicted { flex: 1; text-align: center; font-weight: 500; color: var(--text-light); }
+.history-col-result { flex: 1; text-align: center; font-weight: 500; color: var(--text-light); }
+.history-col-time { flex: 1.5; text-align: center; }
+.history-col-status { flex: 1; text-align: center; text-transform: capitalize; }
+.history-col-points { flex: 0.5; text-align: right; font-weight: bold; }
+
+/* Match info within history row */
+.history-col-match .match-info-line { /* Renamed for clarity */
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px; /* Space before date */
+    font-weight: 500; /* Make team names bolder */
+    color: var(--text-light);
+}
+
+.history-col-match .match-info-line span { margin: 0 6px; } /* Space around team names */
+.match-date-history {
+    font-size: 0.85em;
+    color: var(--text-lighter);
+    margin-top: 2px; /* Indent date past first crest */
+}
+
+/* Points badge */
+.points-badge { /* Keep previous badge styling */
+    display: inline-block;
+    padding: 0.2em 0.5em;
+    font-size: 0.85em;
+    border-radius: 4px;
+    color: white;
+    min-width: 25px;
+    text-align: center;
+}
+.points-success { background-color: #198754; }
+.points-zero { background-color: #6c757d; }
+
+
+/* --- Responsive for Predict Page --- */
+@media (max-width: 992px) { /* Adjust breakpoint if needed */
+    .predict-form-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .predict-form-grid {
+        grid-template-columns: 1fr; /* Stack prediction cards */
+        gap: 2rem; /* More space when stacked */
+    }
+    .predict-crest-large { width: 40px; height: 40px; }
+    .predict-team-name-large { font-size: 0.9em;}
+    .predict-vs-large { padding-top: 30px; }
+
+    /* History table responsive styling (Stacking) */
+    .history-header-row { display: none; }
+    .history-data-row {
+        flex-direction: column;
+        align-items: stretch; /* Stretch columns full width */
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background-color: var(--dark-bg-tertiary);
+        border-radius: 5px;
+        border-bottom: none;
+    }
+    .history-col {
+        width: 100%;
+        text-align: left !important;
+        padding: 0.3rem 0;
+        flex-basis: auto !important;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.1); /* Separator lines */
+    }
+     .history-data-row .history-col:last-child {
+         border-bottom: none; /* No line after last item */
+     }
+
+    .history-col::before { /* Labels for stacked view */
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-lighter);
+        margin-right: 10px;
+        display: inline-block;
+        /* min-width: 100px; */ /* Adjust if needed */
+    }
+    /* Define labels in CSS */
+     .history-col-match::before { content: 'Trận đấu'; }
+     .history-col-predicted::before { content: 'Dự đoán'; }
+     .history-col-result::before { content: 'Kết quả'; }
+     .history-col-time::before { content: 'Thời gian'; }
+     .history-col-status::before { content: 'Trạng Thái'; }
+     .history-col-points::before { content: 'Điểm'; }
+
+    .match-date-history { padding-left: 0; margin-top: 5px; }
+    .match-info-line { flex-wrap: wrap; } /* Allow team names/crests to wrap if needed */
+    .history-col-match .match-info-line { justify-content: flex-end; } /* Align value right */
+    .history-col-match .match-date-history { justify-content: flex-end; }
+
+    .history-col span:not(.points-badge) { /* Align values right */
+        text-align: right;
+        margin-left: auto; /* Push value right */
+    }
+     .history-col .points-badge { margin-left: auto; } /* Align badge right */
+
+}
+
+.admin-container {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start; /* Align nav and content top */
+}
+
+.admin-nav {
+    flex: 0 0 180px; /* Fixed width for nav */
+    background-color: var(--dark-bg-tertiary);
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+.admin-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-nav li a {
+    display: block;
+    padding: 0.6rem 0.8rem;
+    color: var(--text-lighter);
+    text-decoration: none;
+    border-radius: 4px;
+    margin-bottom: 0.3rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-nav li a:hover,
+.admin-nav li a.active { /* Style for active link */
+    background-color: var(--accent-color);
+    color: var(--dark-bg-secondary);
+    font-weight: 600;
+}
+.admin-nav li hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 0.8rem 0;
+}
+
+
+.admin-content {
+    flex-grow: 1; /* Content takes remaining space */
+}
+
+h2.admin-title {
+    text-align: left; /* Align admin titles left */
+    color: var(--text-heading);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-color);
+    font-size: 1.5em;
+}
+
+/* Admin Table Styling */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.9em;
+}
+
+.admin-table thead {
+    background-color: rgba(0,0,0,0.2);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border: 1px solid var(--border-color); /* Use border for grid look */
+    vertical-align: middle;
+}
+
+.admin-table th {
+    font-weight: 600;
+    color: var(--text-lighter);
+}
+
+.admin-table tbody tr:nth-child(odd) {
+     background-color: rgba(255, 255, 255, 0.02); /* Subtle striping */
+}
+.admin-table tbody tr:hover {
+    background-color: var(--hover-bg-light);
+}
+
+/* Specific adjustments for predictions table */
+.predictions-table td, .predictions-table th {
+    font-size: 0.95em; /* Slightly smaller font */
+}
+
+/* --- Responsive Admin --- */
+@media (max-width: 992px) {
+    .admin-container {
+        flex-direction: column; /* Stack nav and content */
+    }
+    .admin-nav {
+        flex: 0 0 auto; /* Reset flex basis */
+        width: 100%; /* Full width nav */
+        margin-bottom: 1.5rem;
+    }
+    .admin-nav ul {
+        display: flex; /* Horizontal nav items */
+        flex-wrap: wrap; /* Allow wrapping */
+        gap: 5px;
+    }
+     .admin-nav li { flex-grow: 1; text-align: center;} /* Let items grow */
+     .admin-nav li hr { display: none; } /* Hide separator */
+}
+/* === END ADDED STYLES === */
+
+/* --- Keep using your Python app.py (with functionality) --- */

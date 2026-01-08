@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Admin{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <nav class="admin-nav">
+        <ul>
+            <li><a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if request.endpoint == 'admin.dashboard' }}">Dashboard</a></li>
+            <li><a href="{{ url_for('admin.view_users') }}" class="{{ 'active' if request.endpoint == 'admin.view_users' }}">View Users</a></li>
+            <li><a href="{{ url_for('admin.view_predictions') }}" class="{{ 'active' if request.endpoint == 'admin.view_predictions' }}">View Predictions</a></li>
+            {# Add links to other admin pages here #}
+             <li><hr></li>
+             <li><a href="{{ url_for('index') }}">Back to Main Site</a></li>
+        </ul>
+    </nav>
+    <div class="admin-content">
+        <h2 class="admin-title">{{ title }}</h2>
+        {% block admin_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

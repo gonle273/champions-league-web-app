@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Knockout Stage{% endblock %}
+
+{% block content %}
+{# Nút quay về trang chủ #}
+<a href="{{ url_for('index') }}" class="back-button">« Home</a>
+
+{# Tiêu đề chính của trang #}
+<h2 class="section-title">Knockout Stage Fixtures</h2>
+
+{# --- Định nghĩa Macros (tái sử dụng code render fixture) --- #}
+
+{# Macro để render một cặp đấu thật trong knockout #}
+{% macro render_fixture(pairing, stage_key) %}
+    <div class="fixture knockout-fixture"
+         data-team1-id="{{ pairing.team1.id or '' }}"
+         data-team2-id="{{ pairing.team2.id or '' }}"
+         data-stage="{{ stage_key }}"
+         data-team1-name="{{ pairing.team1.name or 'TBD' }}"
+         data-team1-crest="{{ pairing.team1.crest or url_for('static', filename='images/default_crest.png') }}"
+         data-team2-name="{{ pairing.team2.name or 'TBD' }}"
+         data-team2-crest="{{ pairing.team2.crest or url_for('static', filename='images/default_crest.png') }}">
+
+        <div class="team">
+            <img src="{{ pairing.team1.crest or url_for('static', filename='images/default_crest.png') }}" class="team-crest-bracket" alt="{{ pairing.team1.name }}">
+            <span>{{ pairing.team1.name }}</span>
+        </div>
+        <div class="team">
+            <img src="{{ pairing.team2.crest or url_for('static', filename='images/default_crest.png') }}" class="team-crest-bracket" alt="{{ pairing.team2.name }}">
+            <span>{{ pairing.team2.name }}</span>
+        </div>
+    </div>
+{% endmacro %}
+
+{# Macro để render các ô placeholder (TBD vs TBD) #}
+{% macro render_placeholder_fixture(is_final=false) %}
+    {# Thêm class 'final-fixture' nếu là trận chung kết placeholder #}
+    <div class="fixture knockout-fixture placeholder {{ 'final-fixture' if is_final }}">
+        <div class="team">
+            {# Không cần ảnh cho TBD #}
+            <span>TBD</span>
+        </div>
+        <div class="team">
+            <span>TBD</span>
+        </div>
+    </div>
+{% endmacro %}
+
+
+{# --- Lặp qua các stage knockout THEO THỨ TỰ --- #}
+{% for stage_key in stage_order %}
+    {# Lấy danh sách cặp đấu cho stage hiện tại (có thể rỗng) #}
+    {% set pairings_list = grouped_pairings.get(stage_key, []) %}
+
+    {#hiển thị khu vực cho stage này #}
+    <div class="knockout-stage-section">
+        {# Hiển thị tiêu đề Stage #}
+        <h3 class="stage-title">{{ stage_key.replace('_', ' ') | title }}</h3>
+
+        {# Sử dụng grid layout #}
+        <div class="knockout-round-grid">
+            {# KIỂM TRA XEM CÓ DỮ LIỆU THỰC TẾ KHÔNG #}
+            {% if pairings_list %}
+                {# Nếu có dữ liệu -> Render các fixture thực tế #}
+                {% for pairing in pairings_list %}
+                    {{ render_fixture(pairing, stage_key) }} {# Gọi macro render fixture thật #}
+                {% endfor %}
+            {% else %}
+                {# Nếu KHÔNG có dữ liệu -> Render placeholders dựa trên stage #}
+                {% if stage_key == 'QUARTER_FINALS' %}
+                    {% for _ in range(4) %}{{ render_placeholder_fixture() }}{% endfor %}
+                {% elif stage_key == 'SEMI_FINALS' %}
+                    {% for _ in range(2) %}{{ render_placeholder_fixture() }}{% endfor %}
+                {% elif stage_key == 'FINAL' %}
+                    {# Render placeholder cho trận chung kết (có thể có style riêng) #}
+                    {{ render_placeholder_fixture(is_final=true) }}
+                {% elif stage_key == 'LAST_16' %} {# Thêm cho R16 nếu cần placeholder #}
+                     {# {% for _ in range(8) %}{{ render_placeholder_fixture() }}{% endfor %} #}
+                     {# Bỏ comment nếu muốn hiển thị 8 placeholder khi R16 chưa có data #}
+                     {# <p class="no-data-message">Round of 16 pairings not yet determined.</p> #}
+                {% elif stage_key == 'PLAYOFFS' %} {# Thêm cho Playoffs nếu cần #}
+                     {# <p class="no-data-message">Playoff pairings not yet determined.</p> #}
+                {% endif %}
+            {% endif %} {# Kết thúc if pairings_list #}
+        </div> {# Kết thúc .knockout-round-grid #}
+    </div> {# Kết thúc .knockout-stage-section #}
+
+    {# Thêm đường kẻ ngang giữa các stage (trừ stage cuối) #}
+    {% if not loop.last %} <hr class="stage-divider"> {% endif %}
+
+{% endfor %} {# Kết thúc lặp qua các stage #}
+
+
+
+{# <<< Tooltip div (sẽ được tạo và quản lý bởi JS) >>> #}
+<div id="click-tooltip" class="click-tooltip" style="display: none; position: absolute;"></div>
+
+{% endblock %}
+
+{# Khối block scripts để load file JS #}
+{% block scripts %}
+    <script src="{{ url_for('static', filename='knockout_script.js') }}"></script>
+{% endblock %}

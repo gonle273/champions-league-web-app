@@ -1,0 +1,3 @@
+DELETE FROM Matches;
+DELETE FROM Standings;
+DELETE FROM Teams;

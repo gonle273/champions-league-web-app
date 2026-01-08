@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{# Import the macro, ensure the path is correct #}
+{% from 'includes/_formhelpers.html' import render_field %}
+
+{% block title %}Đăng nhập{% endblock %}
+
+{% block content %}
+<div class="auth-form-container"> {# New container for centering and styling #}
+    <h1>Đăng nhập</h1> {# Clear heading #}
+
+    <form method="POST" action="">
+        {{ form.hidden_tag() }} {# CSRF token #}
+
+        {# Username Field #}
+        <div class="form-group">
+             {# Label is rendered by the macro based on Python definition #}
+             {# Pass attributes directly to the field object #}
+             {{ render_field(form.username(class="form-control", placeholder="Nhập tên đăng nhập")) }}
+        </div>
+
+        {# Password Field #}
+        <div class="form-group">
+             {# Label is rendered by the macro #}
+             {{ render_field(form.password(class="form-control", placeholder="Nhập mật khẩu")) }}
+        </div>
+
+        {# Remember Me Checkbox #}
+        <div class="form-check mb-3"> {# Use form-check class #}
+            {{ form.remember_me(class="form-check-input") }}
+            {{ form.remember_me.label(class="form-check-label") }}
+        </div>
+
+        {# Submit Button #}
+        <div class="d-grid"> {# Optional: makes button full width if using Bootstrap grid classes #}
+            {{ form.submit(class="btn btn-primary btn-lg") }} {# Using btn-lg for a bigger button #}
+        </div>
+    </form>
+
+    <div class="auth-footer-link"> {# Link at the bottom #}
+        Chưa có tài khoản? <a href="{{ url_for('register') }}">Đăng ký ngay</a>
+    </div>
+</div>
+{% endblock %}

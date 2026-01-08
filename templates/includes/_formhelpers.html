@@ -1,0 +1,21 @@
+{# templates/includes/_formhelpers.html #}
+
+{# REMOVED **kwargs from the definition #}
+{% macro render_field(field, label_visible=true) %}
+  <div class="form-group mb-3 {% if field.errors %}has-error{% endif %}">
+    {% if label_visible and field.label %}
+      {{ field.label(class='form-label') }}
+    {% endif %}
+
+    {# Render the field directly - Attributes like class are passed when calling the macro #}
+    {{ field | safe }}
+
+    {% if field.errors %}
+      <div class="invalid-feedback d-block">
+        {% for error in field.errors %}
+          <span>{{ error }}</span><br>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}

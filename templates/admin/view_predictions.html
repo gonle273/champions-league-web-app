@@ -1,0 +1,40 @@
+{% extends "admin/admin_base.html" %}
+
+{% block admin_content %}
+    {% if predictions %}
+    <div class="table-responsive">
+        <table class="admin-table predictions-table">
+            <thead>
+                <tr>
+                    <th>Pred ID</th>
+                    <th>User</th>
+                    <th>Match</th>
+                    <th>Prediction</th>
+                    <th>Actual</th>
+                    <th>Points</th>
+                    <th>Evaluated?</th>
+                    <th>Pred Time (VN)</th>
+                    <th>Match Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pred in predictions %}
+                <tr>
+                    <td>{{ pred.PredictionID }}</td>
+                    <td>{{ pred.Username }} (ID: {{ pred.UserID }})</td>
+                    <td>{{ pred.HomeTeamName or 'TBD' }} vs {{ pred.AwayTeamName or 'TBD' }} (M: {{ pred.MatchID }})</td>
+                    <td>{{ pred.PredictedHomeScore }} - {{ pred.PredictedAwayScore }}</td>
+                    <td>{{ pred.ActualHomeScore if pred.ActualHomeScore is not none else '-' }} - {{ pred.ActualAwayScore if pred.ActualAwayScore is not none else '-' }}</td>
+                    <td>{{ pred.PointsAwarded if pred.PointsAwarded is not none else '-' }}</td>
+                    <td>{{ 'Yes' if pred.IsEvaluated else 'No' }}</td>
+                    <td>{{ pred.PredictionTime.strftime('%d/%m %H:%M') if pred.PredictionTime else 'N/A' }}</td>
+                    <td>{{ pred.MatchStatus | title }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No predictions found.</p>
+    {% endif %}
+{% endblock %}

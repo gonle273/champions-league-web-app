@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Upcoming Fixtures{% endblock %}
+
+{% block content %}
+
+<div class="scheduled-matches-container">
+    <h2>Upcoming Fixtures</h2>
+
+    {% if scheduled_matches %}
+        {% for group in scheduled_matches | groupby('Stage') %}
+            <div class="stage-group">
+                {# Hiển thị tiêu đề Stage #}
+                <h3 class="match-stage-header">{{ group.grouper }}</h3>
+
+                <div class="match-card-list">
+                    {% for match in group.list %}
+                        {# Thêm title attribute cho tooltip hover #}
+                        <a href="#" class="match-card-link" title="Stage: {{ match.Stage }} | Match ID: {{ match.MatchID }}">
+                            <div class="match-card">
+                                <div class="team-column home-team-card">
+                                    <img src="{{ match.HomeTeamCrest or url_for('static', filename='default_crest.png') }}" alt="{{ match.HomeTeamName }} logo" class="team-logo-card">
+                                    <span class="team-name-card">{{ match.HomeTeamName }}</span>
+                                </div>
+                                <div class="time-column">
+                                    <span class="match-day">{{ match.MatchDateTime.strftime('%a, %b %d') if match.MatchDateTime else 'N/A' }}</span>
+                                    <span class="match-kickoff">{{ match.MatchDateTime.strftime('%H:%M') if match.MatchDateTime else '' }}</span>
+                                </div>
+                                <div class="team-column away-team-card">
+                                    <span class="team-name-card">{{ match.AwayTeamName }}</span>
+                                    <img src="{{ match.AwayTeamCrest or url_for('static', filename='default_crest.png') }}" alt="{{ match.AwayTeamName }} logo" class="team-logo-card">
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <p class="no-data-message">No scheduled matches found.</p> 
+    {% endif %}
+</div>
+
+<hr style="margin: 40px 0;">
+
+{% endblock %}

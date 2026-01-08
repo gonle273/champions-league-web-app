@@ -1,0 +1,72 @@
+{% extends "admin/admin_base.html" %}
+
+{% block admin_content %}
+    <p>Welcome to the Admin Dashboard.</p>
+    <p>Use the navigation on the left to manage users and predictions.</p>
+    {# Add dashboard widgets or stats here later #}
+
+    {# Example Button to trigger update manually (already protected in app.py) #}
+     <div style="margin-top: 2rem;">
+         <h4>Manual Data Update</h4>
+         <p>Trigger the data update process (Python + SQL + Prediction Evaluation).</p>
+         
+         {# ---vvv--- FORM WITH HIDDEN CSRF FIELD ADDED ---vvv--- #}
+         <form id="trigger-update-form" style="display: inline-block;">
+             {# Add hidden CSRF field - REQUIRED if CSRF protection is enabled #}
+             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+             <button type="submit" class="btn btn-warning">Run Update Now</button>
+         </form>
+         {# ---^^^--- END MODIFIED FORM ---^^^--- #}
+
+         <div id="update-status" style="margin-top: 10px; font-style: italic;"></div>
+     </div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }} {# Include scripts from base.html if needed #}
+<script>
+    // Simple AJAX to trigger the update without leaving the page
+    document.getElementById('trigger-update-form').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent default form submission
+        const statusDiv = document.getElementById('update-status');
+        statusDiv.textContent = 'Triggering update... Please wait.';
+        statusDiv.style.color = 'orange';
+
+        // Get the CSRF token value from the hidden input
+        const csrfToken = document.querySelector('#trigger-update-form input[name="csrf_token"]').value;
+
+        fetch("{{ url_for('trigger_manual_update_api') }}", { // Use the correct API endpoint
+            method: 'POST',
+            headers: {
+                // Include CSRF token header - uncomment/adjust name if needed
+                // Common names: 'X-CSRFToken', 'X-CSRF-TOKEN'
+                 'X-CSRFToken': csrfToken 
+            }
+            // Body is not needed for this simple trigger, unless your endpoint expects it
+        })
+        .then(response => {
+            if (!response.ok) {
+                 // Handle non-2xx responses (like 400 CSRF errors)
+                 return response.json().then(errData => {
+                     throw new Error(errData.message || `HTTP error! status: ${response.status}`);
+                 });
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                statusDiv.textContent = `Update triggered successfully: ${data.message || 'Process started.'}`;
+                statusDiv.style.color = 'green';
+            } else {
+                statusDiv.textContent = `Update trigger failed: ${data.message || 'Unknown error'}`;
+                statusDiv.style.color = 'red';
+            }
+        })
+        .catch(error => {
+            console.error('Error triggering update:', error);
+            statusDiv.textContent = `Error sending trigger request: ${error.message}`;
+            statusDiv.style.color = 'red';
+        });
+    });
+</script>
+{% endblock %}

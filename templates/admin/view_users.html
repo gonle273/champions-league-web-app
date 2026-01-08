@@ -1,0 +1,36 @@
+{% extends "admin/admin_base.html" %}
+
+{% block admin_content %}
+    {% if users %}
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Points</th>
+                    <th>Is Admin?</th>
+                    <th>Registered At (UTC)</th>
+                    {# Add Actions column if needed #}
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.UserID }}</td>
+                    <td>{{ user.Username }}</td>
+                    <td>{{ user.Email }}</td>
+                    <td>{{ user.PointsBalance }}</td>
+                    <td>{{ 'Yes' if user.is_admin else 'No' }}</td>
+                    <td>{{ user.CreatedAt.strftime('%Y-%m-%d %H:%M') if user.CreatedAt else 'N/A' }}</td>
+                    {# Add actions like 'Edit', 'Delete' (requires more routes/logic) #}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No users found.</p>
+    {% endif %}
+{% endblock %}

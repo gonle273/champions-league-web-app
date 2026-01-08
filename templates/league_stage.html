@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}League Stage Standings{% endblock %} {#title#}
+
+{% block content %}
+    <a href="{{ url_for('index') }}" class="back-button">« Home</a>
+    <h2 class="section-title">League Stage Standings</h2> {#tiêu đề#}
+
+    {% if standings %}
+    <table class="standings-table">
+        <thead>
+            <tr>
+                <th class="th-team">Team</th>
+                <th>MP</th>
+                <th>W</th> 
+                <th>D</th> 
+                <th>L</th> 
+                <th>Pts</th>
+                <th>GF</th>
+                <th>GA</th>
+                <th>GD</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for team in standings %}
+            <tr>
+                <td class="td-team">
+                    <a href="{{ url_for('team_matches_view', team_id=team.TeamID) }}" title="Xem các trận của {{ team.TeamName }}">
+                        {# Sử dụng ảnh mặc định nếu team.Crest không có giá trị #}
+                        <img src="{{ team.Crest or url_for('static', filename='images/default_crest.png') }}" alt="{{ team.TeamName }} crest" class="team-crest">
+                        {{ team.TeamName }}
+                    </a>
+                </td>
+                <td>{{ team.MatchesPlayed }}</td>
+                <td>{{ team.Wins }}</td>      {# Hiển thị số trận thắng #}
+                <td>{{ team.Draws }}</td>     {# Hiển thị số trận hòa #}
+                <td>{{ team.Losses }}</td>    {# Hiển thị số trận thua #}
+                <td>{{ team.Points }}</td>
+                <td>{{ team.GoalsFor }}</td>
+                <td>{{ team.GoalsAgainst }}</td>
+                <td>{{ team.GoalDifference }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="no-data-message">No standings data available.</p>
+    {% endif %}
+
+{% endblock %}

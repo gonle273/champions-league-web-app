@@ -1,0 +1,112 @@
+{# templates/predict.html #}
+
+{% extends "base.html" %}
+{# Assuming includes/_formhelpers.html exists, otherwise remove/adjust the from line #}
+{% from 'includes/_formhelpers.html' import render_field %}
+
+{% block title %}Dự đoán tỷ số{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Dự đoán tỷ số</h2>
+<p class="current-points-display">Điểm hiện tại của bạn: <strong>{{ user_points }}</strong></p>
+
+{# --- Section for Upcoming Matches --- #}
+<div class="upcoming-predictions-section">
+    <h3 class="subsection-title">Trận đấu sắp diễn ra (Chưa dự đoán)</h3>
+    {% if matches %}
+        <div class="predict-form-grid">
+            {% for match in matches %}
+            <div class="predict-card">
+                <div class="predict-card-header">
+                     {{ match.Stage | replace('_', ' ') | title }} - {{ match.MatchDateTime.strftime('%d/%m %H:%M') if match.MatchDateTime else 'N/A' }}
+                </div>
+
+                <div class="predict-card-body">
+                    {% set match_form = forms[match.MatchID] %}
+                    <form action="{{ url_for('submit_prediction', match_id=match.MatchID) }}" method="POST" class="prediction-form-inner">
+                        {{ match_form.hidden_tag() }} {# CSRF token #}
+
+                        {# ---vvv--- ADD THIS LINE ---vvv--- #}
+                        {# Render the hidden match_id field and set its value #}
+                        {{ match_form.match_id(value=match.MatchID) }}
+                        {# ---^^^--- END ADDED LINE ---^^^--- #}
+
+                        {# Main area for teams and VS #}
+                        <div class="prediction-matchup">
+                            <!-- Home Team Display -->
+                            <div class="predict-team-area home-team">
+                                <img src="{{ match.HomeTeamCrest if match.HomeTeamCrest and match.HomeTeamCrest.startswith('http') else url_for('static', filename=match.HomeTeamCrest or 'images/default_crest.png') }}" alt="{{ match.HomeTeamName }}" class="predict-crest-large">
+                                <span class="predict-team-name-large">{{ match.HomeTeamName }}</span>
+                                {{ match_form.home_score(class="form-control score-input predict-score-input", placeholder="?") }}
+                                {% if match_form.home_score.errors %}
+                                    <div class="predict-form-error">{{ match_form.home_score.errors[0] }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- VS Separator -->
+                            <span class="predict-vs-large">VS</span>
+
+                            <!-- Away Team Display -->
+                            <div class="predict-team-area away-team">
+                                <img src="{{ match.AwayTeamCrest if match.AwayTeamCrest and match.AwayTeamCrest.startswith('http') else url_for('static', filename=match.AwayTeamCrest or 'images/default_crest.png') }}" alt="{{ match.AwayTeamName }}" class="predict-crest-large">
+                                <span class="predict-team-name-large">{{ match.AwayTeamName }}</span>
+                                {{ match_form.away_score(class="form-control score-input predict-score-input", placeholder="?") }}
+                                {% if match_form.away_score.errors %}
+                                    <div class="predict-form-error">{{ match_form.away_score.errors[0] }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        {# Submit button area below matchup #}
+                        <div class="predict-submit-area">
+                             {{ match_form.submit(value='Gửi dự đoán', class="btn predict-submit-button") }} {# Use value for button text #}
+                        </div>
+                    </form>
+                </div> {# End predict-card-body #}
+            </div> {# End predict-card #}
+            {% endfor %}
+        </div> {# End predict-form-grid #}
+    {% else %}
+        <p class="no-data-message">Không có trận đấu nào sắp tới để dự đoán hoặc bạn đã dự đoán hết rồi.</p>
+    {% endif %}
+</div>
+
+<hr class="section-divider"> {# Divider between sections #}
+
+{# --- Section for Prediction History --- #}
+{# (Prediction history section remains the same as before) #}
+<div class="prediction-history-section">
+    <h3 class="subsection-title">Lịch sử dự đoán của bạn</h3>
+    {% if predictions %}
+        <div class="history-header-row">
+            <span class="history-col history-col-match">Trận đấu</span>
+            <span class="history-col history-col-predicted">Dự đoán</span>
+            <span class="history-col history-col-result">Kết quả</span>
+            <span class="history-col history-col-time">Thời gian dự đoán</span>
+            <span class="history-col history-col-status">Trạng Thái</span>
+            <span class="history-col history-col-points">Điểm</span>
+        </div>
+        <div class="prediction-history-list">
+            {% for pred in predictions %}
+            <div class="history-data-row {% if not pred.IsEvaluated and pred.MatchStatus != 'Scheduled' %}needs-eval{% endif %}">
+                <div class="history-col history-col-match">
+                     <div class="match-info-line">
+                         <span>{{ pred.HomeTeamName or 'TBD' }} vs {{ pred.AwayTeamName or 'TBD' }}</span>
+                     </div>
+                    <div class="match-date-history">
+                        {{ pred.MatchDateTime.strftime('%d/%m/%y %H:%M') if pred.MatchDateTime else 'N/A' }}
+                    </div>
+                </div>
+                <span class="history-col history-col-predicted">{{ pred.PredictedHomeScore }} - {{ pred.PredictedAwayScore }}</span>
+                <span class="history-col history-col-result">{% if pred.MatchStatus == 'Finished' and pred.HomeScore is not none %}{{ pred.HomeScore }} - {{ pred.AwayScore }}{% else %}-{% endif %}</span>
+                <span class="history-col history-col-time">{{ pred.PredictionTime.strftime('%d/%m/%y %H:%M') if pred.PredictionTime else 'N/A' }}</span>
+                <span class="history-col history-col-status">{{ pred.MatchStatus | title }}</span>
+                <span class="history-col history-col-points">{% if pred.IsEvaluated %}{% if pred.PointsAwarded is not none and pred.PointsAwarded > 0 %}<span class="points-badge points-success">+{{ pred.PointsAwarded }}</span>{% else %}<span class="points-badge points-zero">0</span>{% endif %}{% else %}...{% endif %}</span>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-data-message">Bạn chưa có dự đoán nào.</p>
+    {% endif %}
+</div>
+{% endblock %}
